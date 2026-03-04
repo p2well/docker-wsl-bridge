@@ -1,5 +1,7 @@
 # docker-wsl-bridge
 
+[![CI](https://github.com/p2well/docker-wsl-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/p2well/docker-wsl-bridge/actions/workflows/ci.yml)
+
 🌉 A lightweight bridge between Windows and Docker running in WSL
 
 This is a small shim that transparently forwards Docker CLI commands from Windows to a Docker daemon running inside WSL. It allows you to use the native docker command on Windows without Docker Desktop, while keeping the engine fully inside WSL.
@@ -40,4 +42,4 @@ All commands are transparently forwarded to the Docker daemon running in WSL.
 
 - Windows with WSL 2
 - Docker installed in your WSL distribution
-- Go 1.25+ (for building)
+- Go 1.26+ (for building)
