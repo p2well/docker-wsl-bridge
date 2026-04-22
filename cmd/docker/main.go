@@ -7,8 +7,11 @@ import (
 )
 
 func main() {
+	// Convert Windows paths in volume mount arguments for WSL compatibility
+	convertedArgs := convertArgs(os.Args[1:])
+
 	// Build the command: wsl docker [args...]
-	args := append([]string{"docker"}, os.Args[1:]...)
+	args := append([]string{"docker"}, convertedArgs...)
 	cmd := exec.Command("wsl", args...)
 
 	// Forward stdin, stdout, stderr

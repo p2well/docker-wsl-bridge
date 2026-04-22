@@ -21,3 +21,6 @@ jobs:
 
       - name: Build
         run: go build -v -o docker.exe ./cmd/docker
+
+      - name: Test
+        run: go test -v ./...
