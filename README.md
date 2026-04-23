@@ -9,6 +9,7 @@ This is a small shim that transparently forwards Docker CLI commands from Window
 ## Features
 
 - Transparent forwarding of Docker CLI commands from Windows to WSL
+- **Automatic Windows path conversion** for volume mounts (`-v`, `--volume`, `--mount`) — converts `C:\Users\...` to `/mnt/c/Users/...` so bind mounts work seamlessly
 - No need for Docker Desktop or additional configuration
 - Forwards stdin, stdout, stderr, and exit codes properly
 - Minimal overhead - just a simple pass-through wrapper
@@ -37,6 +38,26 @@ docker compose up
 ```
 
 All commands are transparently forwarded to the Docker daemon running in WSL.
+
+### Windows Path Conversion
+
+Volume mount paths are automatically converted from Windows to WSL format:
+
+```bash
+# You write (Windows paths):
+docker run -v C:\Users\dev\project:/data myimage
+docker run --mount type=bind,source=C:\Users\dev\project,target=/data myimage
+
+# The bridge converts to (WSL paths):
+wsl docker run -v /mnt/c/Users/dev/project:/data myimage
+wsl docker run --mount type=bind,source=/mnt/c/Users/dev/project,target=/data myimage
+```
+
+Supported:
+- Absolute Windows paths (`C:\...`, `D:/...`) in `-v`, `--volume`, and `--mount` flags
+- Relative Windows paths (`.\path`, `..\path`) — resolved against the current working directory
+
+Named volumes and Linux paths are passed through unchanged.
 
 ## Requirements
 
